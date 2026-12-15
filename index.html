@@ -64,7 +64,8 @@ if(fit||!groups[chosen])chosen='';showRows();
 if(map&&fit&&visible.length)map.fitBounds(Object.keys(groups).map(d=>pos[d]),{padding:[54,52],maxZoom:18,animate:false});draw()
 }
 reset.onclick=()=>{if(area!=='전체'||sel.value||picBtn.ariaPressed==='true'||fav.ariaPressed==='true'){sel.selectedIndex=0;picBtn.ariaPressed=fav.ariaPressed='false';tabs[0].click()}else syncMap()};
-if(window.L){map=L.map(atlas,{scrollWheelZoom:true,zoomSnap:.25,minZoom:10,maxZoom:19,zoomAnimation:false,attributionControl:true}).setView([37.495,127.05],12);map.attributionControl.setPrefix(false);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);layer=L.layerGroup().addTo(map);map.on('moveend',draw);new ResizeObserver(()=>{if(atlas.clientWidth){map.invalidateSize();draw()}}).observe(atlas)}
+if(window.L){map=L.map(atlas,{scrollWheelZoom:true,zoomSnap:.25,minZoom:10,maxZoom:19,zoomAnimation:false,attributionControl:true}).setView([37.495,127.05],12);map.attributionControl.setPrefix(false);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,maxNativeZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);layer=L.layerGroup().addTo(map);map.on('moveend',draw);new ResizeObserver(()=>{if(atlas.clientWidth){map.invalidateSize();draw()}}).observe(atlas)}
 syncMap();
 
 </script></html>
+
